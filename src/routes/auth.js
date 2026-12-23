@@ -26,7 +26,7 @@ router.post('/register', async (req, res) => {
       name || '', email, hash,
     ]);
 
-    const user = { id: result.insertId, email };
+    const user = { id: result.insertId, email, name: name || '' };
     res.status(201).json({ user, token: makeToken(user) });
   } catch (err) {
     res.status(500).json({ error: err.message });
